@@ -1,0 +1,64 @@
+{
+  "allow_write": true,
+  "attempt_id": "1fb12139284359f29fca6e7f",
+  "command_timeout": 120,
+  "commands": [
+    {
+      "background_process_leak": false,
+      "captured_output_chars": 1894,
+      "command": "set -e\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\npython3 -B - <<'PY'\nfrom pathlib import Path\np=Path(\"AGENTS.md\")\ns=p.read_text()\nanchor=\"## Testowanie\"\nrule=\"## Polityka środowiska QA\\n\\n- Używaj zarejestrowanego checkoutu roboczego, zgodnych buildów przyrostowych i istniejących cache zależności na hoście. Nie twórz klonów na pojedynczy test.\\n- Nie archiwizuj całych środowisk QA, również po błędzie: bez kopii `.git`, `node_modules`, `.venv` i odtwarzalnych buildów.\\n- Zachowuj dokładny SHA źródła, zakres i wynik testów, niezbędną diagnostykę oraz unikalne nieopublikowane zmiany. Usuwaj tylko zbędne wyjścia testowe po zakończeniu wszystkich procesów i zapisaniu wyniku.\\n- Pakiety transportowe Sandbox twórz tylko na rzeczywistą potrzebę osobnego środowiska; nie są dowodem QA. Nie powielaj ich przy kolejnych testach.\\n- Zachowaj produkcyjne bazy, zdjęcia, prywatne dane, zatwierdzone kopie bezpieczeństwa i rollback oraz pakiety redakcyjne. Nie czyść aktywnych checkoutów właściciela.\\n- Nie dodawaj menedżera cache, archiwów ani cyklicznego sprzątania.\\n\\n\"\nassert s.count(anchor)==1 and \"## Polityka środowiska QA\" not in s\np.write_text(s.replace(anchor,rule+anchor))\nPY\ngit diff --check\ntest \"$(git diff --name-only)\" = AGENTS.md\ngit diff -- AGENTS.md\ngit add -- AGENTS.md\ngit commit -m \"docs: prohibit full QA workspace archives\"\ngit push origin HEAD:refs/heads/main\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'",
+      "current_rss_mb": 14.22,
+      "elapsed_seconds": 8.714,
+      "exit_code": 1,
+      "idle_timed_out": false,
+      "memory_limit_mb": 1024,
+      "memory_limited": false,
+      "output": "diff --git a/AGENTS.md b/AGENTS.md\nindex 60d9972..954399e 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -276,6 +276,15 @@ git push\n - Lokalne artefakty nie sa synchronizowane przez Git: `.env`, `.dev`, `.cloudflared`, `backend/.venv`, `node_modules`, `frontend/dist`, `backend/data` oraz `backend/storage`.\n - Tryb dev uruchamiaj przez `make start`. Publiczny runtime uruchamiaj przez `make server-start`, `make autostart-start` albo alias `make serwerstart`. Raspberry Pi najlepiej traktowac jako runtime/deploy, chyba ze uzytkownik jawnie koduje tam zmiany. Aktualny flow dla Pi Zero 2W jest w `docs/deploy-pi-zero2w.md`.\n \n+## Polityka środowiska QA\n+\n+- Używaj zarejestrowanego checkoutu roboczego, zgodnych buildów przyrostowych i istniejących cache zależności na hoście. Nie twórz klonów na pojedynczy test.\n+- Nie archiwizuj całych środowisk QA, również po błędzie: bez kopii `.git`, `node_modules`, `.venv` i odtwarzalnych buildów.\n+- Zachowuj dokładny SHA źródła, zakres i wynik testów, niezbędną diagnostykę oraz unikalne nieopublikowane zmiany. Usuwaj tylko zbędne wyjścia testowe po zakończeniu wszystkich procesów i zapisaniu wyniku.\n+- Pakiety transportowe Sandbox twórz tylko na rzeczywistą potrzebę osobnego środowiska; nie są dowodem QA. Nie powielaj ich przy kolejnych testach.\n+- Zachowaj produkcyjne bazy, zdjęcia, prywatne dane, zatwierdzone kopie bezpieczeństwa i rollback oraz pakiety redakcyjne. Nie czyść aktywnych checkoutów właściciela.\n+- Nie dodawaj menedżera cache, archiwów ani cyklicznego sprzątania.\n+\n ## Testowanie\n \n Kazda zmiana kontraktu albo zachowania powinna miec adekwatne pokrycie testami:\n[agent-work 2f61581] docs: prohibit full QA workspace archives\n 1 file changed, 9 insertions(+)\nTo https://github.com/MichalMatu/photomap.git\n ! [remote rejected] HEAD -> main (failed)\nerror: failed to push some refs to 'https://github.com/MichalMatu/photomap.git'\n",
+      "output_policy": "stream",
+      "output_truncated": false,
+      "peak_rss_mb": 20.09,
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1,
+      "timed_out": false
+    }
+  ],
+  "daemon_version": "4.20.16",
+  "edits": {},
+  "failure_reason": "command_failed",
+  "finished_at": "2026-12-05T06:22:46.629495+00:00",
+  "git_diff": {
+    "elapsed_seconds": 0.365,
+    "exit_code": 0,
+    "output": ""
+  },
+  "git_status": {
+    "elapsed_seconds": 0.164,
+    "exit_code": 0,
+    "output": ""
+  },
+  "id": "photomap-qa-storage-policy-20261205-v1",
+  "idle_timeout": 90,
+  "memory_limit_mb": 1024,
+  "mode": "commands",
+  "publication_note": "workspace commit is not published on the requested origin branch",
+  "stages": [
+    {
+      "elapsed_seconds": 8.714,
+      "outcome": "failed",
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1
+    }
+  ],
+  "started_at": "2026-12-05T06:22:35.663606+00:00",
+  "status": "failed",
+  "task_digest": "7bc6836804e12cedcc8fb474c0714507fcddb2600db8b8d2c46ef9f659890ee7",
+  "task_timeout": 300,
+  "verification": [],
+  "work_branch": "main",
+  "workspace_preserved_in_place": true,
+  "workspace_publication_pending": true
+}

@@ -1,0 +1,13 @@
+{
+  "event": "task_finished",
+  "task_id": "photomap-qa-storage-policy-20261205-v1",
+  "task_digest": "7bc6836804e12cedcc8fb474c0714507fcddb2600db8b8d2c46ef9f659890ee7",
+  "status": "failed",
+  "failure_reason": "command_failed",
+  "finished_at": "2026-12-05T06:22:46.629495+00:00",
+  "attempt_id": "1fb12139284359f29fca6e7f",
+  "daemon_version": "4.20.16",
+  "daemon_pid": 58823,
+  "updated_at": "2026-12-05T06:22:47.667462+00:00",
+  "pid": 58823
+}
