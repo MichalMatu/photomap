@@ -1,0 +1,64 @@
+{
+  "allow_write": true,
+  "attempt_id": "3c67422a85741bebfc0cb0b4",
+  "command_timeout": 90,
+  "commands": [
+    {
+      "background_process_leak": false,
+      "captured_output_chars": 1798,
+      "command": "set -e\ntest -z \"$(git status --porcelain)\"\ncase \"$(git rev-parse HEAD)\" in 2f61581*) ;; *) exit 1;; esac\ntest \"$(git rev-parse HEAD^)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git diff --name-only HEAD^ HEAD)\" = AGENTS.md\ngit diff --check HEAD^ HEAD\ngit diff HEAD^ HEAD -- AGENTS.md\ngit push origin HEAD:refs/heads/main\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'",
+      "current_rss_mb": 14.34,
+      "elapsed_seconds": 8.351,
+      "exit_code": 1,
+      "idle_timed_out": false,
+      "memory_limit_mb": 512,
+      "memory_limited": false,
+      "output": "diff --git a/AGENTS.md b/AGENTS.md\nindex 60d9972..954399e 100644\n--- a/AGENTS.md\n+++ b/AGENTS.md\n@@ -276,6 +276,15 @@ git push\n - Lokalne artefakty nie sa synchronizowane przez Git: `.env`, `.dev`, `.cloudflared`, `backend/.venv`, `node_modules`, `frontend/dist`, `backend/data` oraz `backend/storage`.\n - Tryb dev uruchamiaj przez `make start`. Publiczny runtime uruchamiaj przez `make server-start`, `make autostart-start` albo alias `make serwerstart`. Raspberry Pi najlepiej traktowac jako runtime/deploy, chyba ze uzytkownik jawnie koduje tam zmiany. Aktualny flow dla Pi Zero 2W jest w `docs/deploy-pi-zero2w.md`.\n \n+## Polityka środowiska QA\n+\n+- Używaj zarejestrowanego checkoutu roboczego, zgodnych buildów przyrostowych i istniejących cache zależności na hoście. Nie twórz klonów na pojedynczy test.\n+- Nie archiwizuj całych środowisk QA, również po błędzie: bez kopii `.git`, `node_modules`, `.venv` i odtwarzalnych buildów.\n+- Zachowuj dokładny SHA źródła, zakres i wynik testów, niezbędną diagnostykę oraz unikalne nieopublikowane zmiany. Usuwaj tylko zbędne wyjścia testowe po zakończeniu wszystkich procesów i zapisaniu wyniku.\n+- Pakiety transportowe Sandbox twórz tylko na rzeczywistą potrzebę osobnego środowiska; nie są dowodem QA. Nie powielaj ich przy kolejnych testach.\n+- Zachowaj produkcyjne bazy, zdjęcia, prywatne dane, zatwierdzone kopie bezpieczeństwa i rollback oraz pakiety redakcyjne. Nie czyść aktywnych checkoutów właściciela.\n+- Nie dodawaj menedżera cache, archiwów ani cyklicznego sprzątania.\n+\n ## Testowanie\n \n Kazda zmiana kontraktu albo zachowania powinna miec adekwatne pokrycie testami:\nTo https://github.com/MichalMatu/photomap.git\n ! [remote rejected] HEAD -> main (failed)\nerror: failed to push some refs to 'https://github.com/MichalMatu/photomap.git'\n",
+      "output_policy": "stream",
+      "output_truncated": false,
+      "peak_rss_mb": 19.64,
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1,
+      "timed_out": false
+    }
+  ],
+  "daemon_version": "4.20.16",
+  "edits": {},
+  "failure_reason": "command_failed",
+  "finished_at": "2026-12-05T06:31:29.486860+00:00",
+  "git_diff": {
+    "elapsed_seconds": 0.069,
+    "exit_code": 0,
+    "output": ""
+  },
+  "git_status": {
+    "elapsed_seconds": 0.079,
+    "exit_code": 0,
+    "output": ""
+  },
+  "id": "photomap-qa-storage-policy-20261205-v2",
+  "idle_timeout": 60,
+  "memory_limit_mb": 512,
+  "mode": "commands",
+  "publication_note": "workspace commit is not published on the requested origin branch",
+  "stages": [
+    {
+      "elapsed_seconds": 8.351,
+      "outcome": "failed",
+      "stage_index": 1,
+      "stage_name": "command-1",
+      "stage_phase": "commands",
+      "stage_total": 1
+    }
+  ],
+  "started_at": "2026-12-05T06:31:19.716351+00:00",
+  "status": "failed",
+  "task_digest": "48678755533918369ae098fa8c4b8bc3f23cab9e1ae42056fae7e2af28e36730",
+  "task_timeout": 240,
+  "verification": [],
+  "work_branch": "main",
+  "workspace_preserved_in_place": true,
+  "workspace_publication_pending": true
+}
