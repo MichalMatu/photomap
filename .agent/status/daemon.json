@@ -2,8 +2,8 @@
   "version": 1,
   "daemon_version": "4.20.16",
   "state": "idle",
-  "pid": 84056,
-  "updated_at": "2026-12-06T11:21:08.668539+00:00",
+  "pid": 91365,
+  "updated_at": "2026-12-06T11:26:11.176427+00:00",
   "self_revision": "9ab848727149eda5eff8061f28a6d9a5a256283d",
   "poll_seconds": 15,
   "self_update_seconds": 60,
@@ -28,7 +28,7 @@
   "agent_binding": "2e5d59f8-f6e4-4d75-8d1a-dce7b6bf6607",
   "work_mode": "managed",
   "execution_model": "multi_repository_worker",
-  "worker_pid": 84056,
+  "worker_pid": 91365,
   "supervisor_pid": 19668,
   "execution_variant": "parallel"
 }
