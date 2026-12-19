@@ -1,0 +1,18 @@
+{
+  "id": "photomap-qa-storage-policy-20261205-v1",
+  "dedupe_key": "photomap:main:qa:workspace-storage-policy",
+  "dedupe_revision": 1,
+  "agent_binding": "2e5d59f8-f6e4-4d75-8d1a-dce7b6bf6607",
+  "mode": "commands",
+  "work_branch": "main",
+  "allow_write": true,
+  "resources": [],
+  "output_policy": "stream",
+  "command_timeout": 120,
+  "idle_timeout": 90,
+  "task_timeout": 300,
+  "memory_limit_mb": 1024,
+  "commands": [
+    "set -e\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\npython3 -B - <<'PY'\nfrom pathlib import Path\np=Path(\"AGENTS.md\")\ns=p.read_text()\nanchor=\"## Testowanie\"\nrule=\"## Polityka środowiska QA\\n\\n- Używaj zarejestrowanego checkoutu roboczego, zgodnych buildów przyrostowych i istniejących cache zależności na hoście. Nie twórz klonów na pojedynczy test.\\n- Nie archiwizuj całych środowisk QA, również po błędzie: bez kopii `.git`, `node_modules`, `.venv` i odtwarzalnych buildów.\\n- Zachowuj dokładny SHA źródła, zakres i wynik testów, niezbędną diagnostykę oraz unikalne nieopublikowane zmiany. Usuwaj tylko zbędne wyjścia testowe po zakończeniu wszystkich procesów i zapisaniu wyniku.\\n- Pakiety transportowe Sandbox twórz tylko na rzeczywistą potrzebę osobnego środowiska; nie są dowodem QA. Nie powielaj ich przy kolejnych testach.\\n- Zachowaj produkcyjne bazy, zdjęcia, prywatne dane, zatwierdzone kopie bezpieczeństwa i rollback oraz pakiety redakcyjne. Nie czyść aktywnych checkoutów właściciela.\\n- Nie dodawaj menedżera cache, archiwów ani cyklicznego sprzątania.\\n\\n\"\nassert s.count(anchor)==1 and \"## Polityka środowiska QA\" not in s\np.write_text(s.replace(anchor,rule+anchor))\nPY\ngit diff --check\ntest \"$(git diff --name-only)\" = AGENTS.md\ngit diff -- AGENTS.md\ngit add -- AGENTS.md\ngit commit -m \"docs: prohibit full QA workspace archives\"\ngit push origin HEAD:refs/heads/main\ntest -z \"$(git status --porcelain)\"\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'"
+  ]
+}
