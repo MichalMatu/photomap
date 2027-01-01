@@ -1,0 +1,18 @@
+{
+  "id": "photomap-qa-storage-policy-20261205-v2",
+  "dedupe_key": "photomap:main:qa:workspace-storage-policy:retry:remote-rejection",
+  "dedupe_revision": 1,
+  "agent_binding": "2e5d59f8-f6e4-4d75-8d1a-dce7b6bf6607",
+  "mode": "commands",
+  "work_branch": "main",
+  "allow_write": true,
+  "resources": [],
+  "output_policy": "stream",
+  "command_timeout": 90,
+  "idle_timeout": 60,
+  "task_timeout": 240,
+  "memory_limit_mb": 512,
+  "commands": [
+    "set -e\ntest -z \"$(git status --porcelain)\"\ncase \"$(git rev-parse HEAD)\" in 2f61581*) ;; *) exit 1;; esac\ntest \"$(git rev-parse HEAD^)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git ls-remote origin refs/heads/main | cut -f1)\" = d7c46ba6bd6a6c6677e7c5a90ca1cd3ff8f6413f\ntest \"$(git diff --name-only HEAD^ HEAD)\" = AGENTS.md\ngit diff --check HEAD^ HEAD\ngit diff HEAD^ HEAD -- AGENTS.md\ngit push origin HEAD:refs/heads/main\ntest \"$(git rev-parse HEAD)\" = \"$(git ls-remote origin refs/heads/main | cut -f1)\"\ngit log -1 --format='PUBLISHED %H %s'"
+  ]
+}

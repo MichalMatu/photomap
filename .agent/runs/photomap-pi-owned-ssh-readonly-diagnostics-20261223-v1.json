@@ -1,0 +1,14 @@
+{
+  "event": "task_started",
+  "task_id": "photomap-pi-owned-ssh-readonly-diagnostics-20261223-v1",
+  "task_digest": "ea1e39f395592d7ea67f656001acf7f04a91ac21a4c592e3522c81a2bec942cf",
+  "idle_timeout": 60,
+  "task_timeout": 155,
+  "memory_limit_mb": 512,
+  "started_at": "2026-12-23T18:15:08.155764+00:00",
+  "attempt_id": "4124f71935d40649c75d5200",
+  "daemon_version": "4.20.16",
+  "daemon_pid": 71856,
+  "updated_at": "2026-12-23T18:15:08.155822+00:00",
+  "pid": 71856
+}
